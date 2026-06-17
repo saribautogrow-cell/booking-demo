@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI Booking Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; background: #f3f4f6; }
+    .chat-icon {
+      position: fixed; bottom: 20px; right: 20px;
+      width: 60px; height: 60px; background: #7c3aed; border-radius: 50%;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.2); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      color: white; font-size: 28px; z-index: 9999;
+    }
+    .chat-window {
+      position: fixed; bottom: 90px; right: 20px;
+      width: 350px; max-height: 450px; background: white; border-radius: 12px;
+      box-shadow: 0 5px 20px rgba(0,0,0,0.25); display: none; flex-direction: column;
+      z-index: 9998; overflow: hidden;
+    }
+    .chat-header {
+      background: #7c3aed; color: white; padding: 15px; font-weight: bold;
+      border-radius: 12px 12px 0 0; text-align: center;
+    }
+    .chat-body {
+      flex: 1; padding: 10px; overflow-y: auto; background: #fafafa;
+      min-height: 280px; max-height: 300px;
+    }
+    .message {
+      margin: 8px 0; padding: 8px 12px; border-radius: 18px; max-width: 80%;
+      clear: both; word-wrap: break-word; line-height: 1.4;
+    }
+    .bot { background: #e5e7eb; float: left; color: #1f2937; }
+    .user { background: #7c3aed; color: white; float: right; }
+    .input-area {
+      display: flex; padding: 10px; border-top: 1px solid #ddd; background: white;
+    }
+    .input-area input {
+      flex: 1; padding: 10px; border: 1px solid #ddd; border-radius: 20px;
+      outline: none; font-size: 14px;
+    }
+    .input-area button {
+      background: #7c3aed; color: white; border: none; border-radius: 20px;
+      padding: 10px 16px; margin-left: 8px; cursor: pointer; font-weight: bold;
+    }
+    @media (max-width: 400px) { .chat-window { width: 90%; right: 5%; } }
+  </style>
+</head>
+<body>
+  <div class="chat-icon" id="chatToggle">💬</div>
+  <div class="chat-window" id="chatWindow">
+    <div class="chat-header">✨ AI Booking Assistant</div>
+    <div class="chat-body" id="chatBody">
+      <div class="message bot">👋 Hi! I'm the booking assistant. Would you like to book an appointment? (yes/no)</div>
+    </div>
+    <div class="input-area">
+      <input type="text" id="userInput" placeholder="Type your answer..." autofocus>
+      <button onclick="sendMessage()">Send</button>
+    </div>
+  </div>
+
+  <script>
+    const chatBody = document.getElementById('chatBody');
+    const userInput = document.getElementById('userInput');
+    let step = 0;
+
+    function addMessage(text, sender) {
+      const msgDiv = document.createElement('div');
+      msgDiv.className = `message ${sender}`;
+      msgDiv.textContent = text;
+      chatBody.appendChild(msgDiv);
+      chatBody.scrollTop = chatBody.scrollHeight;
+    }
+
+    function botReply(text) {
+      addMessage(text, 'bot');
+    }
+
+    function processUserMessage(msg) {
+      const lowerMsg = msg.toLowerCase().trim();
+      
+      if (step === 0) {
+        if (lowerMsg.includes('yes') || lowerMsg.includes('book')) {
+          step = 1;
+          botReply("Great! What service are you interested in? (e.g., haircut, color, lashes)");
+        } else if (lowerMsg.includes('no')) {
+          botReply("No problem! Type 'book' whenever you're ready.");
+        } else {
+          botReply("I didn't catch that. Just type 'yes' to book an appointment.");
+        }
+      } else if (step === 1) {
+        step = 2;
+        botReply("Got it! Do you have a preferred day or time? (e.g., next Monday morning)");
+      } else if (step === 2) {
+        step = 3;
+        botReply("Perfect! Here's our live calendar — pick the slot that works best for you:\n👉 https://calendly.com/saribsohail-one\n\nOnce you book, you'll get an email confirmation and reminders. See you soon! 💫");
+      } else if (step === 3) {
+        botReply("If you need anything else, just ask. Otherwise, have a great day!");
+      }
+    }
+
+    function sendMessage() {
+      const text = userInput.value.trim();
+      if (!text) return;
+      addMessage(text, 'user');
+      userInput.value = '';
+      processUserMessage(text);
+    }
+
+    document.getElementById('chatToggle').addEventListener('click', () => {
+      const win = document.getElementById('chatWindow');
+      win.style.display = win.style.display === 'flex' ? 'none' : 'flex';
+    });
+
+    userInput.addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') sendMessage();
+    });
+  </script>
+</body>
+</html>
