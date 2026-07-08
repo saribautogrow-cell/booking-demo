@@ -94,7 +94,7 @@
       box-shadow: 0 8px 20px rgba(180,120,70,0.4);
     }
 
-    /* Chat bubble (same premium style) */
+    /* Chat bubble */
     .chat-trigger {
       position: fixed;
       bottom: 30px;
@@ -180,7 +180,7 @@
           <div class="service-name">Haircut</div>
           <div class="service-price">£50</div>
           <div class="service-duration">30 min</div>
-          <a href="https://calendly.com/saribsohail-one/haircut" target="_blank" class="book-btn">Book Now</a>
+          <a href="https://calendly.com/saribsohail-one/appointment-booking" target="_blank" class="book-btn">Book Now</a>
         </div>
       </div>
 
@@ -191,7 +191,7 @@
           <div class="service-name">Color</div>
           <div class="service-price">£85</div>
           <div class="service-duration">60 min</div>
-          <a href="https://calendly.com/saribsohail-one/color" target="_blank" class="book-btn">Book Now</a>
+          <a href="https://calendly.com/saribsohail-one/appointment-booking" target="_blank" class="book-btn">Book Now</a>
         </div>
       </div>
 
@@ -202,13 +202,13 @@
           <div class="service-name">Lashes</div>
           <div class="service-price">£65</div>
           <div class="service-duration">45 min</div>
-          <a href="https://calendly.com/saribsohail-one/lashes" target="_blank" class="book-btn">Book Now</a>
+          <a href="https://calendly.com/saribsohail-one/appointment-booking" target="_blank" class="book-btn">Book Now</a>
         </div>
       </div>
     </div>
   </div>
 
-  <!-- AI Chat Bubble (optional assistance) -->
+  <!-- AI Chat Bubble -->
   <button class="chat-trigger" id="chatToggle"></button>
   <div class="chat-window" id="chatWindow">
     <div class="chat-header">
@@ -221,17 +221,16 @@
     <div class="chat-body" id="chatBody">
       <div class="message bot">
         👋 Hi! I'm LuxeBook, your booking assistant.<br><br>
-        You can also book directly by browsing our services above. How can I help you?
+        You can book directly by browsing our services above, or ask me anything!
       </div>
     </div>
     <div class="input-area">
-      <input type="text" id="userInput" placeholder="Type your answer..." autofocus>
+      <input type="text" id="userInput" placeholder="Type your question..." autofocus>
       <button onclick="sendMessage()">Send</button>
     </div>
   </div>
 
   <script>
-    // Simple chat for questions (not the main booking flow)
     const chatBody = document.getElementById('chatBody');
     const userInput = document.getElementById('userInput');
 
@@ -250,9 +249,8 @@
       if (!text) return;
       addMessage(text, 'user');
       userInput.value = '';
-      // Generic reply – you can improve later
       setTimeout(() => {
-        botReply("Feel free to explore our services above and book directly. I'm here if you have any questions! ✨");
+        botReply("Thanks for your message! Meanwhile, you can use the service cards above to book instantly. 😊");
       }, 500);
     }
 
